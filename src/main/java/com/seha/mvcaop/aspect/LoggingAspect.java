@@ -1,6 +1,7 @@
 package com.seha.mvcaop.aspect;
 
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
@@ -33,9 +34,10 @@ public class LoggingAspect {
 
     @Before("forAppFlow()")
     public void before(JoinPoint joinPoint) {
+
         //display method we are calling
         String method1 = joinPoint.getSignature().toShortString();
-        logger1.info("::::::::::LOGGER:::::::::: in @Before:calling method:\t" + method1);
+        logger1.info("::::::::::LOGGER:::::::::: in @Before: calling method:\t" + method1);
 
         //display the arguments
         Object[] args = joinPoint.getArgs();
@@ -43,7 +45,22 @@ public class LoggingAspect {
         for (var arg : args){
             logger1.info("  ::::::::::LOGGER:::::::::: argument: " + arg);
         }
+    }
+
+    @AfterReturning(
+            pointcut = "forAppFlow()",
+            returning = "result"
+    )
+    public void afterReturning(JoinPoint joinPoint, Object result){
+
+        //display method we are calling
+        String method1 = joinPoint.getSignature().toShortString();
+        logger1.info("::::::::::LOGGER:::::::::: in @AfterReturning: calling method:\t" + method1);
+
+        //display data returned
+        logger1.info("=======>> result: " + result);
 
     }
+
 
 }
