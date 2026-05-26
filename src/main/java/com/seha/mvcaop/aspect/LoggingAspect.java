@@ -1,7 +1,10 @@
 package com.seha.mvcaop.aspect;
 
+import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
+import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.stereotype.Component;
 
 import java.util.logging.Logger;
@@ -28,5 +31,19 @@ public class LoggingAspect {
     public void forAppFlow(){}
 
 
+    @Before("forAppFlow()")
+    public void before(JoinPoint joinPoint) {
+        //display method we are calling
+        String method1 = joinPoint.getSignature().toShortString();
+        logger1.info("::::::::::LOGGER:::::::::: in @Before:calling method:\t" + method1);
+
+        //display the arguments
+        Object[] args = joinPoint.getArgs();
+
+        for (var arg : args){
+            logger1.info("  ::::::::::LOGGER:::::::::: argument: " + arg);
+        }
+
+    }
 
 }
