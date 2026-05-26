@@ -31,6 +31,13 @@
 	</properties>
 	<dependencies>
 
+		<!-- adding AOP -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-aop</artifactId>
+		</dependency>
+
+
 		<!-- thymeleaf is added -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
